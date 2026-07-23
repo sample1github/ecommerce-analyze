@@ -75,8 +75,7 @@ from customers c join orders o
 on c.customer_id = o.customer_id;
 
 --Total Revenue per city
-select c.city,
-sum(o.order_id * o.price) as Total_revenue
+select c.city, sum(o.quantity * o.price) as Total_revenue
 from customers c join orders o
 on c.customer_id = o.customer_id
 group by c.city
@@ -152,9 +151,9 @@ select * from orders
 update orders set order_date = '12-04-2026' where order_id = 10
 
 -- orders in last 30 days
-SELECT *
-FROM Orders
-WHERE order_date >= DATEADD(DAY, 6, GETDATE());
+SELECT * 
+FROM Orders 
+WHERE order_date >= DATEADD(DAY, -30, GETDATE());
 
 /*============================ ADVANCED QUERIES ======================= */
 -- Top 5 customers by revenue
